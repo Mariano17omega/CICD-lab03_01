@@ -1,0 +1,23 @@
+name: Test Pipe
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x, 22.x] # ! Foi torcado o 16.x por 22.x, pois o 16.x não é compativel com a versão atual do jest, resultando em erros.
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4 # !O V3 está obsoleto
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run the tests
+        run: npm test  #npm test -- --coverage !O coverage já foi incluido no script
